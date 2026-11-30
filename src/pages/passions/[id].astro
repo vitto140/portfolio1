@@ -24,8 +24,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 		class="cover"
 		src={passion.data.cover}
 		alt={passion.data.coverAlt}
-		widths={[320, 640, 960, 1600]}
-		sizes="(min-width: 70rem) 70rem, 100vw"
+		widths={[320, 640, 960]}
+		sizes="min(calc(100vw - 2rem), 30rem)"
 		formats={['avif', 'webp']}
 		priority
 	/>
@@ -50,11 +50,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 		font-size: var(--step-1);
 	}
 
+	/* Each photo at its own ratio, so nothing is cropped; 30rem wide at most, so it isn't upscaled */
 	.cover {
 		inline-size: 100%;
+		max-inline-size: 30rem;
 		block-size: auto;
-		aspect-ratio: 16 / 10;
-		object-fit: cover;
 		margin-block-start: var(--space-l);
 	}
 
