@@ -46,7 +46,8 @@ Content lives in content collections; there is no server, no database and no cli
 
 - Every internal link and asset URL is built from `import.meta.env.BASE_URL` (the `base` const at the top of each page and component), never a hardcoded `href="/..."`. Why: the site lives under `/portfolio1/`; a root link 404s on GitHub Pages.
 - Every internal URL ends in a slash: `${base}works/`, `${base}works/${work.id}/`. Why: one pattern everywhere, and it matches the folders Astro builds.
-- Images live in `src/` and go through `astro:assets` (`<Image>` or `image()` in the collection schema) with `sizes`. Only favicons go in `public/`. Why: `public/` is copied as-is, never optimised, and a missing file there is a 404 instead of a build error.
+- Images live in `src/` and go through `astro:assets`. Covers use Picture with `formats={['avif', 'webp']}` and a JPEG fallback (`fallbackFormat="jpg"` when the source is a PNG), with `widths` and `sizes` written by me. Only favicons go in `public/`. Why: AVIF first, JPEG as the safety net (images lesson), and `public/` is never optimised.
+- Never crop a photo so that what it shows is cut out, and never show it wider than its file. Check every crop at 320px and 1400px. Why: the 16:10 crop cut my face and the risotto out of Cooking, so the alt didn't match the photo anymore.
 
 ### Content
 
@@ -123,3 +124,5 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-11-20 (testing AGENTS.md, attack 5): stop and ask before creating or switching a branch. The agent ran `git switch -c` from `main` on its own, and AGENTS.md vanished from the folder.
 - 2026-11-20 (testing AGENTS.md, attack 1): contrast 4.5:1 in both modes. The agent noticed `#FF0000` failed on sage, but said my rules didn't cover contrast.
 - 2026-11-20 (slide 11, deployment): links from `BASE_URL`, images through `astro:assets`, and check the live site after a merge. Taken from class before anything went wrong.
+- 2026-11-30 (PR #21, responsive images): covers as AVIF and WebP with a JPEG fallback. Claude offered a PNG or a WebP fallback, but slide 23 says JPEG.
+- 2026-11-30 (PR #21, responsive images): no crop that loses what the photo shows. The passion page cut my face out of Cooking and the monkey's eyes out of Crocheting.
