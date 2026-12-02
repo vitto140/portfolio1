@@ -1,0 +1,35 @@
+---
+import { getEntry } from 'astro:content';
+import PillLink from './PillLink.astro';
+
+interface Props {
+	heading: string;
+	text: string;
+	label: string;
+	headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+
+const { heading, text, label, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}`;
+
+// The address comes from socials.json. Without that entry the build fails instead of shipping a dead link
+const email = await getEntry('socials', 'email');
+if (!email) throw new Error('ContactCta: no "email" entry in src/data/socials.json');
+---
+
+<section class="contact">
+	<Heading>{heading}</Heading>
+	<p>{text}</p>
+	<PillLink href={email.data.url} label={label} />
+</section>
+
+<style>
+	.contact {
+		display: grid;
+		gap: var(--space-s);
+	}
+
+	p {
+		max-inline-size: 60ch;
+	}
+</style>
