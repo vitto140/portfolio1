@@ -1,0 +1,45 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	title: string;
+	summary: string;
+	backHref: string;
+	backLabel: string;
+}
+
+const { title, summary, backHref, backLabel } = Astro.props;
+---
+
+<BaseLayout title={title} description={summary}>
+	<slot name="head" slot="head" />
+	<p><a class="back" href={backHref}>{backLabel}</a></p>
+	<h1>{title}</h1>
+	<p class="summary">{summary}</p>
+	<slot name="meta" />
+	<slot name="cover" />
+	<div class="content flow">
+		<slot />
+	</div>
+</BaseLayout>
+
+<style>
+	/* Touch target: padding grows the back link to 2.75rem high (1lh is its own line height) */
+	.back {
+		display: inline-block;
+		padding-block: calc((2.75rem - 1lh) / 2);
+	}
+
+	h1 {
+		margin-block-start: var(--space-s);
+	}
+
+	.summary {
+		margin-block-start: var(--space-xs);
+		font-size: var(--step-1);
+	}
+
+	.content {
+		margin-block-start: var(--space-l);
+	}
+</style>

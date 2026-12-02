@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { Picture } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryLayout from '../../layouts/EntryLayout.astro';
 
 export async function getStaticPaths() {
 	const passions = await getCollection('passions');
@@ -16,49 +16,32 @@ const { Content } = await render(passion);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<BaseLayout title={passion.data.title} description={passion.data.summary}>
-	<p><a class="back" href={`${base}passions/`}>← All passions</a></p>
-	<h1>{passion.data.title}</h1>
-	<p class="summary">{passion.data.summary}</p>
-	<Picture
-		class="cover"
-		src={passion.data.cover}
-		alt={passion.data.coverAlt}
-		widths={[320, 640, 960]}
-		sizes="min(calc(100vw - 2rem), 30rem)"
-		formats={['avif', 'webp']}
-		priority
-	/>
-	<div class="content flow">
-		<Content />
-	</div>
-</BaseLayout>
+<EntryLayout
+	title={passion.data.title}
+	summary={passion.data.summary}
+	backHref={`${base}passions/`}
+	backLabel="← All passions"
+>
+	<Fragment slot="cover">
+		<Picture
+			class="cover"
+			src={passion.data.cover}
+			alt={passion.data.coverAlt}
+			widths={[320, 640, 960]}
+			sizes="min(calc(100vw - 2rem), 30rem)"
+			formats={['avif', 'webp']}
+			priority
+		/>
+	</Fragment>
+	<Content />
+</EntryLayout>
 
 <style>
-	/* Touch target: padding grows the back link to 2.75rem high (1lh is its own line height) */
-	.back {
-		display: inline-block;
-		padding-block: calc((2.75rem - 1lh) / 2);
-	}
-
-	h1 {
-		margin-block-start: var(--space-s);
-	}
-
-	.summary {
-		margin-block-start: var(--space-xs);
-		font-size: var(--step-1);
-	}
-
 	/* Each photo at its own ratio, so nothing is cropped; 30rem wide at most, so it isn't upscaled */
 	.cover {
 		inline-size: 100%;
 		max-inline-size: 30rem;
 		block-size: auto;
-		margin-block-start: var(--space-l);
-	}
-
-	.content {
 		margin-block-start: var(--space-l);
 	}
 </style>
