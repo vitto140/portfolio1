@@ -89,8 +89,9 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:image:alt" content={imageAlt} />
 		<meta property="og:type" content={type} />
 		<meta name="twitter:card" content="summary_large_image" />
+		{/* sizes on the .ico, so browsers that read SVG take the SVG */}
+		<link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-		<link rel="icon" href={`${base}favicon.ico`} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
