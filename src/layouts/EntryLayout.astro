@@ -7,12 +7,15 @@ interface Props {
 	summary: string;
 	backHref: string;
 	backLabel: string;
+	/** The link preview image and its alt. Passions leave it out: the cards would crop their portrait photos */
+	image?: ImageMetadata;
+	imageAlt?: string;
 }
 
-const { title, summary, backHref, backLabel } = Astro.props;
+const { title, summary, backHref, backLabel, image, imageAlt } = Astro.props;
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} image={image} imageAlt={imageAlt} type="article">
 	<slot name="head" slot="head" />
 	<p><a class="back" href={backHref}>{backLabel}</a></p>
 	<h1>{title}</h1>
