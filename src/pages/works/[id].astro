@@ -44,6 +44,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 					const here = location.pathname.split('/').filter(Boolean).at(-1);
 					const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
 					if (!door || door.work !== here || !motion) {
+						// Skipping rejects `ready` with an AbortError: that's the outcome we chose, not a failure
+						transition.ready.catch(() => {});
 						transition.skipTransition();
 						return;
 					}
