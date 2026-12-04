@@ -4,7 +4,6 @@ summary: "A website for REB, a community that helps people connect with others a
 year: 2026
 role: "Solo project"
 stack: ["HTML", "CSS"]
-tags: ["web design", "css"]
 cover: "./images/exit-your-matrix.png"
 coverAlt: "Dark home page titled 'Exit Your Matrix' with a Call button, beside a pill bottle with a pixel dinosaur spilling capsules over an orange and purple glow"
 ---

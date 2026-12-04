@@ -4,7 +4,6 @@ summary: "A research website about supporting victims of crime who live alongsid
 year: 2026
 role: "Team member"
 stack: ["Figma"]
-tags: ["ux", "research"]
 cover: "./images/healing-journey-through-space.png"
 coverAlt: "Home page of 'A healing journey through space', with a large navy heading on a cream background that fades to orange and pink, and tabs for the ideation, prototype and testing phases"
 ---
