@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import PillLink from '../components/PillLink.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// GitHub Pages serves this page at any missing address, so it has no canonical URL of its own
+---
+
+<BaseLayout
+	title="Lost in the garden"
+	description="This path doesn't lead anywhere. Let's get you back on track."
+	bleed
+	canonical={false}
+>
+	<PageHead
+		eyebrow="404"
+		title="Lost in the garden"
+		lede="This path doesn't lead anywhere. Let's get you back on track."
+		edge="hedge"
+	/>
+	<div class="wrapper ways">
+		<PillLink href={base} label="Back home" />
+		<PillLink href={`${base}works/`} label="See my works" />
+	</div>
+</BaseLayout>
+
+<style>
+	/* The two ways back, side by side when they fit, under each other when they don't */
+	.ways {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-s);
+		padding-block: var(--space-xl) var(--space-2xl);
+	}
+</style>
