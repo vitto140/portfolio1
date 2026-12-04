@@ -127,4 +127,3 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-11-30 (PR #21, responsive images): no crop that loses what the photo shows. The passion page cut my face out of Cooking and the monkey's eyes out of Crocheting.
 - 2026-12-01 (PR #22, entry layout): detail pages use EntryLayout, covers stay in each page. Claude offered to move both covers into the layout with extra props, which would put two different image rules in one file.
 - 2026-12-02 (PR #23, contact CTA): reuse a component instead of copying its CSS. Claude wanted to copy the home pill's styles into ContactCta, so I had it make PillLink instead.
-Commit message: Add PillLink and ContactCta to the reuse rule
