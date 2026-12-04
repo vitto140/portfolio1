@@ -34,7 +34,7 @@ Content lives in content collections; there is no server, no database and no cli
 - All animation and transitions only inside `@media (prefers-reduced-motion: no-preference)`; GSAP only through `gsap.matchMedia()`. Why: motion is opt-in, so a reduce setting gets a still page without a safety-net override.
 - Dark mode through the tokens under `prefers-color-scheme`, never colours hardcoded in a component. Why: one switch, every component follows.
 - Sound off by default, and only after the user turns it on. Why: autoplaying sound is hostile and blocked by browsers anyway.
-
+- The view transition opt-in (`@view-transition`) lives inline in BaseLayout's head, never in an external CSS file. Why: Chrome sometimes decided before the external file arrived, so page changes randomly lost the transition and the door didn't open.
 ### HTML and accessibility
 
 - Never change the HTML structure per screen size; CSS changes the layout. Why: one DOM keeps keyboard order and screen readers the same everywhere.
@@ -128,3 +128,5 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-12-01 (PR #22, entry layout): detail pages use EntryLayout, covers stay in each page. Claude offered to move both covers into the layout with extra props, which would put two different image rules in one file.
 - 2026-12-02 (PR #23, contact CTA): reuse a component instead of copying its CSS. Claude wanted to copy the home pill's styles into ContactCta, so I had it make PillLink instead.
 - 2026-12-04 (PR #24, about skills): skills come from a JSON collection, with the groups as a z.enum. Taken from requirement 2; a typo in a group now fails the build.
+- 2026-12-04 (fix/view-transition-opt-in): view transition opt-in inline. I saw "ViewTransition opt-in disabled" in the console on About and wouldn't commit until we found the cause.
+Commit message: Add the inline view transition rule to AGENTS.md
