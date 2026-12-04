@@ -130,4 +130,3 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-12-04 (PR #24, about skills): skills come from a JSON collection, with the groups as a z.enum. Taken from requirement 2; a typo in a group now fails the build.
 - 2026-12-04 (fix/view-transition-opt-in): view transition opt-in inline. I saw "ViewTransition opt-in disabled" in the console on About and wouldn't commit until we found the cause.
 - 2026-12-04 (PR #26, SEO and 404): favicon hex exception, JPEG link previews via getImage(), absolute canonical and OG URLs.
-Commit message: Add the inline view transition rule to AGENTS.md
