@@ -1,0 +1,15 @@
+[
+  { "id": "html", "name": "HTML", "group": "Code", "order": 1 },
+  { "id": "css", "name": "CSS", "group": "Code", "order": 2 },
+  { "id": "javascript", "name": "JavaScript", "group": "Code", "order": 3 },
+  { "id": "php", "name": "PHP", "group": "Code", "order": 4 },
+  { "id": "astro", "name": "Astro", "group": "Code", "order": 5 },
+  { "id": "gsap", "name": "GSAP", "group": "Animation and sound", "order": 6 },
+  { "id": "web-audio-api", "name": "Web Audio API", "group": "Animation and sound", "order": 7 },
+  { "id": "figma", "name": "Figma", "group": "Design", "order": 8 },
+  { "id": "git", "name": "Git", "group": "Tools", "order": 9 },
+  { "id": "github", "name": "GitHub", "group": "Tools", "order": 10 },
+  { "id": "github-actions", "name": "GitHub Actions", "group": "Tools", "order": 11 },
+  { "id": "vs-code", "name": "VS Code", "group": "Tools", "order": 12 },
+  { "id": "claude-code", "name": "Claude Code", "group": "Tools", "order": 13 }
+]
