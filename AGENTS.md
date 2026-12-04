@@ -18,7 +18,7 @@ Content lives in content collections; there is no server, no database and no cli
 
 ### CSS
 
-- Colours, type sizes and spacing come from the custom properties in the tokens file (`src/styles/tokens.css`). No hex, rgb or hsl values anywhere else. Why: one place to change the palette, and dark mode only works if every colour is a token.
+- Colours, type sizes and spacing come from the custom properties in the tokens file (`src/styles/tokens.css`). No hex, rgb or hsl values anywhere else. The one exception is public/favicon.svg. The browser loads it as its own file, so it can't read tokens.css. It uses the token hex values copied by hand. Why: one place to change the palette, and dark mode only works if every colour is a token.
 - No `px` in CSS. Type and spacing use `rem` and the `clamp()` scale; `vw` only inside `clamp()`, never alone. Why: px ignores the user's font-size setting, and `font-size: 4vw` breaks zoom.
 - Mobile first: base styles are for 320px, and media queries use `min-width` only, in `em`. Never `max-width` queries. Why: the smallest screen is the default; em queries respect the user's font size.
 - Breakpoints come from the content: widen the window until the layout breaks. Never a device width like 768px. Reuse the existing breakpoints (36em, 46em, 64em) before adding one. Why: device breakpoints don't match where my content actually breaks.
@@ -44,9 +44,9 @@ Content lives in content collections; there is no server, no database and no cli
 
 ### Links, images and paths
 
-- Every internal link and asset URL is built from `import.meta.env.BASE_URL` (the `base` const at the top of each page and component), never a hardcoded `href="/..."`. Why: the site lives under `/portfolio1/`; a root link 404s on GitHub Pages.
+- Every internal link and asset URL is built from `import.meta.env.BASE_URL` (the `base` const at the top of each page and component), never a hardcoded `href="/..."`. Canonical and og:url/og:image are absolute, built with new URL(path, Astro.site). A relative URL works in the browser but breaks in a link preview. Why: the site lives under `/portfolio1/`; a root link 404s on GitHub Pages.
 - Every internal URL ends in a slash: `${base}works/`, `${base}works/${work.id}/`. Why: one pattern everywhere, and it matches the folders Astro builds.
-- Images live in `src/` and go through `astro:assets`. Covers use Picture with `formats={['avif', 'webp']}` and a JPEG fallback (`fallbackFormat="jpg"` when the source is a PNG), with `widths` and `sizes` written by me. Only favicons go in `public/`. Why: AVIF first, JPEG as the safety net (images lesson), and `public/` is never optimised.
+- Images live in `src/` and go through `astro:assets`. Covers use Picture with `formats={['avif', 'webp']}` and a JPEG fallback (`fallbackFormat="jpg"` when the source is a PNG), with `widths` and `sizes` written by me. Only favicons go in `public/`. Link previews (og:image) are one JPEG made with getImage(), 1200 wide at most. Discord and other bots don't read AVIF, and getImage() never upscales. Why: AVIF first, JPEG as the safety net (images lesson), and `public/` is never optimised.
 - Never crop a photo so that what it shows is cut out, and never show it wider than its file. Check every crop at 320px and 1400px. Why: the 16:10 crop cut my face and the risotto out of Cooking, so the alt didn't match the photo anymore.
 
 ### Content
@@ -129,4 +129,4 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-12-02 (PR #23, contact CTA): reuse a component instead of copying its CSS. Claude wanted to copy the home pill's styles into ContactCta, so I had it make PillLink instead.
 - 2026-12-04 (PR #24, about skills): skills come from a JSON collection, with the groups as a z.enum. Taken from requirement 2; a typo in a group now fails the build.
 - 2026-12-04 (fix/view-transition-opt-in): view transition opt-in inline. I saw "ViewTransition opt-in disabled" in the console on About and wouldn't commit until we found the cause.
-Commit message: Add the inline view transition rule to AGENTS.md
+- 2026-12-04 (PR #26, SEO and 404): favicon hex exception, JPEG link previews via getImage(), absolute canonical and OG URLs.
