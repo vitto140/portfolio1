@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import ContactCta from '../components/ContactCta.astro';
 
 interface Props {
 	title: string;
@@ -21,6 +22,11 @@ const { title, summary, backHref, backLabel } = Astro.props;
 	<div class="content flow">
 		<slot />
 	</div>
+	<ContactCta
+		heading="Like what you see?"
+		text="Tell me about it, or about what you're building."
+		label="Get in touch"
+	/>
 </BaseLayout>
 
 <style>
@@ -39,7 +45,8 @@ const { title, summary, backHref, backLabel } = Astro.props;
 		font-size: var(--step-1);
 	}
 
+	/* The contact call to action follows the content, with a wider gap than inside it */
 	.content {
-		margin-block-start: var(--space-l);
+		margin-block: var(--space-l) var(--space-xl);
 	}
 </style>

@@ -4,6 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
 import PassionCard from '../components/PassionCard.astro';
 import Meadow from '../components/Meadow.astro';
+import PillLink from '../components/PillLink.astro';
+import ContactCta from '../components/ContactCta.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const works = (await getCollection('works')).sort(
@@ -42,7 +44,7 @@ const stars = Array.from({ length: 36 }, () => ({
 			<h1><span class="line">Vittoria</span> <span class="line">Romano</span></h1>
 			<div class="lede">
 				<p>I'm a web development student who builds mobile first.</p>
-				<a class="cta" href={`${base}about/`}>About me</a>
+				<PillLink href={`${base}about/`} label="About me" />
 			</div>
 		</div>
 		<Meadow />
@@ -93,6 +95,16 @@ const stars = Array.from({ length: 36 }, () => ({
 				}
 			</ul>
 			<p><a href={`${base}passions/`}>All passions</a></p>
+		</div>
+	</section>
+
+	<section class="room">
+		<div class="wrapper">
+			<ContactCta
+				heading="Let's grow something together"
+				text="Have a project, an internship or just a question? I'd love to hear from you."
+				label="Email me"
+			/>
 		</div>
 	</section>
 </BaseLayout>
@@ -149,22 +161,6 @@ const stars = Array.from({ length: 36 }, () => ({
 	.lede p {
 		font-size: var(--step-1);
 		line-height: 1.35;
-	}
-
-	/* Ink on the accent is 5.21:1. The pill is its own background, so no halo */
-	.cta {
-		justify-self: start;
-		text-shadow: none;
-		padding: 0.75rem 1.25rem;
-		border-radius: var(--radius-pill);
-		background-color: var(--color-accent);
-		color: var(--color-on-pop);
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.cta:hover {
-		box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-accent) 35%, transparent);
 	}
 
 	/* The sun: butter with a butter glow. At night the same disc is the moon, with a sky glow */

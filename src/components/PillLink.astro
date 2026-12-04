@@ -1,0 +1,33 @@
+---
+interface Props {
+	href: string;
+	label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a class="pill" href={href}>{label}</a>
+
+<style>
+	/* Ink on the accent is 5.21:1, by day and at night (neither token changes).
+	   The pill is its own background, so it never takes the hero's night halo.
+	   inline-block: the padding makes it at least 2.75rem high in any layout.
+	   scroll-margin: tabbing to it scrolls 1rem further, so the focus ring is never cut off at the screen edge */
+	.pill {
+		display: inline-block;
+		scroll-margin-block: 1rem;
+		justify-self: start;
+		text-shadow: none;
+		padding: 0.75rem 1.25rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--color-accent);
+		color: var(--color-on-pop);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.pill:hover {
+		box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-accent) 35%, transparent);
+	}
+</style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
+import ContactCta from '../components/ContactCta.astro';
 ---
 
 <BaseLayout
@@ -26,10 +27,11 @@ import PageHead from '../components/PageHead.astro';
 					I work in small branches with reviewed pull requests, and I use AI tools as a collaborator: I
 					plan with them, then decide what to keep and what to reject.
 				</p>
-				<p>
-					Want to talk about a project, an internship or something I made? My links are at the bottom of
-					every page.
-				</p>
+				<ContactCta
+					heading="Say hello"
+					text="Want to talk about a project, an internship or something I made? Send me an email."
+					label="Email me"
+				/>
 			</div>
 
 			<aside class="packet" aria-label="Seed packet">
