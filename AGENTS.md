@@ -51,7 +51,7 @@ Content lives in content collections; there is no server, no database and no cli
 
 ### Content
 
-- Content (works, passions, socials) comes from the collections in `src/data/`, checked by the schema in `src/content.config.js`. Never hardcode an entry in a page. Why: the schema fails the build instead of shipping broken data.
+- Content (works, passions, socials, skills) comes from the collections in `src/data/`, checked by the schema in `src/content.config.js`. Never hardcode an entry in a page. Why: the schema fails the build instead of shipping broken data.
 - Reuse the existing components and layouts (`WorkCard`, `PassionCard`, `PillLink`, `ContactCta`, `BaseLayout`, `EntryLayout`) instead of making a page-only copy. Detail pages use `EntryLayout`; each page puts its own cover in the `cover` slot. Why: a change in one card must show up everywhere, and the work and passion covers are different on purpose.
 ### Git
 
@@ -127,3 +127,4 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-11-30 (PR #21, responsive images): no crop that loses what the photo shows. The passion page cut my face out of Cooking and the monkey's eyes out of Crocheting.
 - 2026-12-01 (PR #22, entry layout): detail pages use EntryLayout, covers stay in each page. Claude offered to move both covers into the layout with extra props, which would put two different image rules in one file.
 - 2026-12-02 (PR #23, contact CTA): reuse a component instead of copying its CSS. Claude wanted to copy the home pill's styles into ContactCta, so I had it make PillLink instead.
+- 2026-12-04 (PR #24, about skills): skills come from a JSON collection, with the groups as a z.enum. Taken from requirement 2; a typo in a group now fails the build.

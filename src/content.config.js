@@ -12,6 +12,19 @@ const socials = defineCollection({
 	}),
 });
 
+// The groups in display order: the schema checks them and the About page loops over them
+export const skillGroups = ['Code', 'Animation and sound', 'Design', 'Tools'];
+
+const skills = defineCollection({
+	loader: file('src/data/skills.json'),
+	schema: z.object({
+		id: z.string(),
+		name: z.string(),
+		group: z.enum(skillGroups),
+		order: z.number(),
+	}),
+});
+
 const works = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/data/works' }),
 	schema: ({ image }) =>
@@ -40,4 +53,4 @@ const passions = defineCollection({
 		}),
 });
 
-export const collections = { socials, works, passions };
+export const collections = { socials, skills, works, passions };

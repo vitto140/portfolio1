@@ -2,6 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactCta from '../components/ContactCta.astro';
+import { getCollection } from 'astro:content';
+import { skillGroups } from '../content.config.js';
+
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+
+// One bed per group, in the enum's order; a group without skills is left out
+const beds = skillGroups
+	.map((group) => ({ group, skills: skills.filter((skill) => skill.data.group === group) }))
+	.filter((bed) => bed.skills.length > 0);
 ---
 
 <BaseLayout
@@ -57,6 +66,24 @@ import ContactCta from '../components/ContactCta.astro';
 				</dl>
 			</aside>
 		</div>
+
+		<section class="wrapper skills" aria-labelledby="skills-heading">
+			<h2 id="skills-heading">What grows in my greenhouse</h2>
+			<div class="beds">
+				{
+					beds.map((bed) => (
+						<div class="bed">
+							<h3>{bed.group}</h3>
+							<ul>
+								{bed.skills.map((skill) => (
+									<li>{skill.data.name}</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+		</section>
 	</div>
 </BaseLayout>
 
@@ -118,6 +145,50 @@ import ContactCta from '../components/ContactCta.astro';
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--color-muted);
+	}
+
+	/* What grows in my greenhouse: one bed per group, each skill a plant label.
+	   Ink on surface is 13.75:1 by day and 13.57:1 at night, ink on lavender 11.05:1 and 12.53:1 */
+	.skills {
+		display: grid;
+		gap: var(--space-m);
+		margin-block-start: var(--space-xl);
+	}
+
+	.beds {
+		display: grid;
+		gap: var(--space-m);
+	}
+
+	.bed {
+		display: grid;
+		gap: var(--space-xs);
+		align-content: start;
+	}
+
+	.bed ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		padding: 0;
+		list-style: none;
+	}
+
+	.bed li {
+		padding-block: var(--space-2xs);
+		padding-inline: var(--space-xs);
+		border: 0.0625rem solid var(--color-hedge-deep);
+		border-radius: var(--radius-s);
+		background-color: var(--color-surface);
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+	}
+
+	/* From 46em two beds stand side by side */
+	@media (min-width: 46em) {
+		.beds {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	/* From 64em the seed packet stands next to the text, as in the design */
