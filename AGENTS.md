@@ -16,6 +16,8 @@ Content lives in content collections; there is no server, no database and no cli
 
 ## Conventions
 
+- Indent with tabs in `.astro`, `.js` and `.mjs`; spaces in CSS, JSON, YAML and Markdown, as `.editorconfig` says. Why: YAML breaks on tabs, and the editor should match the code that's already there.
+
 ### CSS
 
 - Colours, type sizes and spacing come from the custom properties in the tokens file (`src/styles/tokens.css`). No hex, rgb or hsl values anywhere else. The one exception is public/favicon.svg. The browser loads it as its own file, so it can't read tokens.css. It uses the token hex values copied by hand. Why: one place to change the palette, and dark mode only works if every colour is a token.
@@ -130,3 +132,4 @@ One line per rule: the date, the rule, and what went wrong that made me add it. 
 - 2026-12-04 (PR #24, about skills): skills come from a JSON collection, with the groups as a z.enum. Taken from requirement 2; a typo in a group now fails the build.
 - 2026-12-04 (fix/view-transition-opt-in): view transition opt-in inline. I saw "ViewTransition opt-in disabled" in the console on About and wouldn't commit until we found the cause.
 - 2026-12-04 (PR #26, SEO and 404): favicon hex exception, JPEG link previews via getImage(), absolute canonical and OG URLs.
+- 2026-12-04 (fix/m4-checks): indentation per file type in .editorconfig. I asked for tabs everywhere, but the CSS, JSON and the deploy workflow use spaces.
