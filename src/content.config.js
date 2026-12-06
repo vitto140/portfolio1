@@ -34,7 +34,6 @@ const works = defineCollection({
 			year: z.number(),
 			role: z.string(),
 			stack: z.array(z.string()),
-			tags: z.array(z.string()),
 			cover: image(),
 			coverAlt: z.string(),
 			repo: z.url().optional(),

@@ -4,7 +4,6 @@ summary: "A user journey website for Red Cross Flanders, from the first visit to
 year: 2026
 role: "Team member"
 stack: ["Figma"]
-tags: ["ux", "prototype"]
 cover: "./images/red-cross-flanders.png"
 coverAlt: "Landing page for Red Cross Flanders with a red navigation bar, the heading 'User Journey Red Cross Flanders', a Start the journey button and illustrated blood drops"
 ---

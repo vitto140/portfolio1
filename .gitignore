@@ -3,7 +3,6 @@ dist/
 # generated types
 .astro/
 .playwright-mcp/
-git add .gitignore
 # dependencies
 node_modules/
 

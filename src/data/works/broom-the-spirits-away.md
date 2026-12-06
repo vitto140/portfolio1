@@ -4,7 +4,6 @@ summary: "A playful website for a ghost-cleaning service that helps people bring
 year: 2026
 role: "Solo project"
 stack: ["HTML", "CSS", "JavaScript","PHP"]
-tags: ["web design", "javascript"]
 cover: "./images/broom-the-spirits-away.png"
 coverAlt: "Night-themed home page titled 'Broom the Spirits Away' with a ghost logo, a starry purple sky, a large cream moon and a More button"
 ---

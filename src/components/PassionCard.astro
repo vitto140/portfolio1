@@ -261,6 +261,12 @@ const backId = `back-${href.split('/').filter(Boolean).at(-1)}`;
 		transform: rotateY(180deg);
 	}
 
+	/* Touch target, like .flip: padding makes the link itself 2.75rem high (1lh is its own line height).
+	   As a flex item in .row it is a block, so the padding counts */
+	.more {
+		padding-block: calc((2.75rem - 1lh) / 2);
+	}
+
 	/* Draw the focus ring of the Read more link around the whole polaroid instead */
 	.more:focus-visible {
 		outline: none;
